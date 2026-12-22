@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fires a `repository_dispatch` at HelloAllyTech/ally-changelog for one push to a
+# Fires a `repository_dispatch` at HelloAllyTech/ally-private for one push to a
 # release branch, carrying enough context for that repo's append-entry.yml to draft a
 # customer-facing changelog line.
 #
@@ -10,7 +10,7 @@
 #   GITHUB_REPOSITORY        set by Actions automatically ("HelloAllyTech/ally-platform")
 #   GITHUB_TOKEN              default token, read-only access to *this* repo's own API
 #   BEFORE_SHA, AFTER_SHA     the push event's before/after commits
-#   CHANGELOG_DISPATCH_TOKEN  PAT scoped to ally-changelog only, for the dispatch call
+#   CHANGELOG_DISPATCH_TOKEN  PAT scoped to ally-private only, for the dispatch call
 #
 # Untrusted text (PR titles/bodies, commit subjects) is written straight to a JSON file
 # with jq -n --arg, never interpolated into a shell command or eval'd.
@@ -148,7 +148,7 @@ jq -n --slurpfile payload payload.json \
   '{event_type: "new-entry", client_payload: $payload[0]}' > dispatch-body.json
 
 GH_TOKEN="$CHANGELOG_DISPATCH_TOKEN" gh api \
-  "repos/HelloAllyTech/ally-changelog/dispatches" \
+  "repos/HelloAllyTech/ally-private/dispatches" \
   --input dispatch-body.json
 
 echo "Dispatched changelog entry for ${REPO_FULL}@${AFTER_SHA}"
